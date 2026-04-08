@@ -1,32 +1,20 @@
 import 'package:flutter/material.dart';
-// Import your main content screen for navigation
-import '../../../home/widgets/home_screen.dart';
+import 'email_login_screen.dart';
+import '../../register/widgets/register_screen.dart';
 
 class LoginScreen extends StatelessWidget {
   const LoginScreen({super.key});
 
-  // Helper method to handle navigation
-  void _navigateToHomeScreen(BuildContext context) {
-    // Navigating to the HomeScreen and replacing the current route
-    // so the user cannot press back to the login screen.
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (context) => const HomeScreen(),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
-    // We use SafeArea to ensure content isn't under the notch/status bar.
     return Scaffold(
-      backgroundColor: const Color(000), // black background
+      backgroundColor: Colors.black,
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24.0),
           child: Column(
             children: [
-              // 1. Title Section (Centered and pushed to the top)
+              // Title section
               const Expanded(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -51,14 +39,17 @@ class LoginScreen extends StatelessWidget {
                 ),
               ),
 
-              // 2. Button Section (Aligned to the bottom)
+              // Button section
               Column(
                 children: [
-                  // Create Account Button (White/Light Grey)
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => _navigateToHomeScreen(context),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const RegisterScreen(),
+                        ),
+                      ),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
@@ -79,13 +70,16 @@ class LoginScreen extends StatelessWidget {
 
                   const SizedBox(height: 16),
 
-                  // Log in Button (Dark Grey)
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () => _navigateToHomeScreen(context),
+                      onPressed: () => Navigator.of(context).push(
+                        MaterialPageRoute(
+                          builder: (context) => const EmailLoginScreen(),
+                        ),
+                      ),
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFF555555), // Slightly lighter dark gray
+                        backgroundColor: const Color(0xFF555555),
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8),
