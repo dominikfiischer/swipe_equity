@@ -1,0 +1,28 @@
+name: Dev Build Check
+
+on:
+  push:
+    branches:
+      - dev  
+  workflow_dispatch: 
+jobs:
+  test-build:
+    runs-on: ubuntu-latest
+    environment: development 
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify Code Compiles
+        run: flutter build bundle
+        
+      - name: Dev Status
+        run: echo "Dev build successful! Ready for manual review."
